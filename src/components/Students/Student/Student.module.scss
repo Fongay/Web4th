@@ -16,3 +16,12 @@
     transition: opacity 0.5s ease-in-out, display 0.5s ease-in-out;
   }
 }
+
+.AddStudentForm{
+    button {
+    display: none;
+    opacity: 2;
+    visibility: hidden;
+    transition: opacity 0.5s ease-in-out, display 0.5s ease-in-out;
+  }
+}

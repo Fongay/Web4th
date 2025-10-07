@@ -3,12 +3,13 @@ import {
   useMutation,
   useQueryClient,
 } from '@tanstack/react-query';
-import { deleteStudentApi, getStudentsApi } from '@/api/studentsApi';
+import { addStudentApi, deleteStudentApi, getStudentsApi } from '@/api/studentsApi';
 import type StudentInterface from '@/types/StudentInterface';
 
 interface StudentsHookInterface {
   students: StudentInterface[];
   deleteStudentMutate: (studentId: number) => void;
+  addStudentMutate: (student: StudentInterface) => void;
 }
 
 const useStudents = (): StudentsHookInterface => {
@@ -18,6 +19,43 @@ const useStudents = (): StudentsHookInterface => {
     queryKey: ['students'],
     queryFn: () => getStudentsApi(),
     enabled: false,
+  });
+
+/// мутация добавления студента
+const addStudentMutate = useMutation({
+    mutationFn: async (student: StudentInterface) => addStudentApi(student),
+
+    onMutate: async (student: StudentInterface) => {
+      await queryClient.cancelQueries({ queryKey: ['students'] });
+
+      const previousStudents = queryClient.getQueryData<StudentInterface[]>(['students']);
+      const updatedStudents = [...(previousStudents ?? [])];
+
+      if (!updatedStudents) return;
+
+      const newStudent = { ...student, id: -1 };
+      updatedStudents.push(newStudent);
+      queryClient.setQueryData<StudentInterface[]>(['students'], updatedStudents);
+
+      return { previousStudents, updatedStudents };
+    },
+    onError: (err, variables, context) => {
+      console.log('>>> addStudentMutate  err', err);
+      queryClient.setQueryData<StudentInterface[]>(['students'], context?.previousStudents);
+    },
+
+    onSuccess: async (newStudent, variables, { previousStudents }) => {
+      await queryClient.cancelQueries({ queryKey: ['students'] });
+    
+      if (!previousStudents)
+      {
+        queryClient.setQueryData<StudentInterface[]>(['students'], [newStudent]);
+        return;
+      }
+
+      const updatedStudents = [...previousStudents.filter((student: StudentInterface) => student.id !== -1), newStudent];
+      queryClient.setQueryData<StudentInterface[]>(['students'], updatedStudents);
+    },
   });
 
   /**
@@ -71,6 +109,7 @@ const useStudents = (): StudentsHookInterface => {
   return {
     students: data ?? [],
     deleteStudentMutate: deleteStudentMutate.mutate,
+    addStudentMutate: addStudentMutate.mutate,
   };
 };
 
