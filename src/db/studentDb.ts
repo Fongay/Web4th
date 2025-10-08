@@ -33,7 +33,7 @@ export const addStudentDb = async (student: StudentInterface): Promise<number> =
   const db = new sqlite3.Database(process.env.DB ?? './db/vki-web.db');
 
   const sql = `INSERT INTO student (firstName, middleName, lastName, groupId) VALUES (?, ?, ?, 1)`;
-  const params = [student.firstName, student.middleName, student.lastsName];
+  const params = [student.firstName, student.middleName, student.lastName];
 
   const insertedId: number = await new Promise((resolve, reject) =>{
     db.run(sql, params, function (err){

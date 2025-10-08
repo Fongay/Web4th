@@ -1,9 +1,10 @@
 interface StudentInterface {
   id: number;
   firstName: string;
-  lastsName: string;
+  lastName: string;
   middleName: string;
   isDeleted?: boolean;
+  isNew?: boolean;
 };
 
 export default StudentInterface;

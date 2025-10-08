@@ -9,6 +9,7 @@ const AddStudentForm = ({ addStudent }: AddStudentFormProps): React.ReactElement
   const { register, handleSubmit, reset } = useForm<StudentInterface>();
 
   const onSubmit: SubmitHandler<StudentInterface> = (data: StudentInterface) => {
+    data.isNew = true;
     addStudent(data);
     reset();
   };
@@ -17,8 +18,8 @@ const AddStudentForm = ({ addStudent }: AddStudentFormProps): React.ReactElement
     <form onSubmit={handleSubmit(onSubmit)}>
       <input {...register('firstName', { required: true })} placeholder="Имя" />
       <input {...register('middleName', { required: true })} placeholder="Фамилия" />
-      <input {...register('lastsName', { required: true })} placeholder="Отчество" />
-      <button type="submit">Добавить</button>
+      <input {...register('lastName', { required: true })} placeholder="Отчество" />
+      <button type="submit" style={{ backgroundColor: 'green'}}>Добавить</button>
     </form>
   );
 };

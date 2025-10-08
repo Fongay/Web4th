@@ -46,7 +46,8 @@ const addStudentMutate = useMutation({
 
     onSuccess: async (newStudent, variables, { previousStudents }) => {
       await queryClient.cancelQueries({ queryKey: ['students'] });
-    
+      newStudent.isNew = false;
+
       if (!previousStudents)
       {
         queryClient.setQueryData<StudentInterface[]>(['students'], [newStudent]);

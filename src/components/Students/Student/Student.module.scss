@@ -17,6 +17,17 @@
   }
 }
 
+.--isNew{
+  opacity: 0.5;
+
+  button {
+    display: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.5s ease-in-out, display 0.5s ease-in-out;
+  }
+}
+
 .AddStudentForm{
     button {
     display: none;
